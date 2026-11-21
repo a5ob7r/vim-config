@@ -410,7 +410,15 @@ class UnderlyingTerminal
       return index(['truecolor', '24bit'], $COLORTERM) >= 0
     endif
 
-    return $TERM_PROGRAM !=# 'Apple_Terminal' && &term !=# 'linux'
+    return !this.IsAppleTerminal() && !this.IsLinuxConsole()
+  enddef
+
+  def IsAppleTerminal(): bool
+    return $TERM_PROGRAM ==# 'Apple_Terminal'
+  enddef
+
+  def IsLinuxConsole(): bool
+    return &term ==# 'linux'
   enddef
 endclass
 
