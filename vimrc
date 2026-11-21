@@ -385,10 +385,14 @@ class CursorLine
 endclass
 
 class UnderlyingTerminal
-  # A naive truecolor support terminal detection in the two ways.
+  const properties = terminalprops()
+
+  # A naive truecolor support terminal detection in the three ways.
   #
-  # 1. Check $COLORTERM if it is defined.
-  # 2. Assume almost all the current major terminals without some exception like
+  # 1. Check the "rgb" entry if "terminalprops()" has it and the value is not
+  #    "u" (unknown).
+  # 2. Check $COLORTERM if it is defined.
+  # 3. Assume almost all the current major terminals without some exception like
   #    below support truecolor.
   #
   #     - Terminal.app
@@ -396,6 +400,12 @@ class UnderlyingTerminal
   #
   # https://github.com/termstandard/colors
   def IsTruecolorable(): bool
+    const rgb = get(this.properties, 'rgb', 'u')
+
+    if rgb !=# 'u' # unknown
+      return rgb ==# 'y' # always be "true", probably.
+    endif
+
     if exists('$COLORTERM')
       return index(['truecolor', '24bit'], $COLORTERM) >= 0
     endif
