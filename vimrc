@@ -711,7 +711,7 @@ class Find
 
   def _GetCompletion(_query: string): list<string>
     if executable('fd')
-      return systemlist('fd')
+      return systemlist('fd --type file --type symlink --hidden --follow')
     elseif executable('rg')
       return systemlist('rg --files')
     elseif executable('git')
