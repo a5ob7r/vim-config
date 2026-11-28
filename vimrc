@@ -1172,6 +1172,7 @@ set autocomplete
 set autocompletedelay=150
 set autoindent smartindent
 set autoread
+set belloff=all
 set breakindent breakindentopt=shift:2,sbr
 set cdhome
 set chistory=100
