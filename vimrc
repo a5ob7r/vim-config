@@ -1191,6 +1191,7 @@ set incsearch
 set keywordprg=:Man
 set laststatus=2
 set list listchars+=tab:>\ \|,extends:>,precedes:<
+set maxsearchcount=999
 set nrformats-=octal nrformats+=unsigned
 set omnifunc=syntaxcomplete#Complete
 set pastetoggle=<F12>
