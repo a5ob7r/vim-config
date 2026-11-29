@@ -413,6 +413,10 @@ class UnderlyingTerminal
     return !this.IsAppleTerminal() && !this.IsLinuxConsole()
   enddef
 
+  def IsXterm(): bool
+    return exists('$XTERM_VERSION')
+  enddef
+
   def IsAppleTerminal(): bool
     return $TERM_PROGRAM ==# 'Apple_Terminal'
   enddef
@@ -1226,7 +1230,7 @@ if has('win32') || has('osxdarwin')
 elseif has('X11')
   set clipboard-=autoselect
 
-  if exists('$XTERM_VERSION')
+  if UnderlyingTerminal.new().IsXterm()
     # See "x11-cut-buffer".
     set clipboard^=unnamed
   else
