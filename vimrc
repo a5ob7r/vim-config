@@ -1621,7 +1621,8 @@ augroup vimrc:RestoreCursor
   autocmd BufReadPost * {
     if Range.new(Boundary.newInclusive(1), Boundary.newInclusive(line("$"))).IsInclude(line("'\""))
         && &filetype !~# 'commit'
-        && index(['xxd', 'gitrebase'], &filetype) == -1
+        && index(['xxd', 'gitrebase', 'tutor'], &filetype) == -1
+        && !&diff
       execute "normal! g`\""
     endif
   }
