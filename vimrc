@@ -413,8 +413,17 @@ class UnderlyingTerminal
     return !this.IsAppleTerminal() && !this.IsLinuxConsole()
   enddef
 
+  # See "terminal-mouse".
+  def IsMouseEventGrabbable(): bool
+    return this.IsXterm() || this.IsSt()
+  enddef
+
   def IsXterm(): bool
     return exists('$XTERM_VERSION')
+  enddef
+
+  def IsSt(): bool
+    return &term =~# '\<st\>'
   enddef
 
   def IsAppleTerminal(): bool
@@ -1236,6 +1245,12 @@ elseif has('X11')
   else
     set clipboard^=unnamedplus
   endif
+endif
+
+if UnderlyingTerminal.new().IsMouseEventGrabbable()
+  set mouse=a
+else
+  set mouse=nvi
 endif
 
 if has('gui_running')
