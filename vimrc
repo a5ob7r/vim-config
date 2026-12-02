@@ -822,6 +822,60 @@ def ReregisterFiletypeRedetectionDotLocalPrefixAtHome(enable: bool)
   augroup END
 enddef
 
+def FiletypeRedetectionDotLocalSuffix(enable: bool)
+  augroup vimrc:filetype-redetection:dot-local-suffix
+    autocmd!
+
+    if enable
+      autocmd BufRead,BufNewFile *.local {
+        if !did_filetype()
+          const virtual_filename = expand('<afile>:r') # A virtual filename to re-detect filetypes.
+          execute $'doautocmd filetypedetect BufRead {fnameescape(virtual_filename)}'
+        endif
+      }
+    endif
+  augroup END
+enddef
+
+def ReregisterFiletypeRedetectionDotLocalSuffix(enable: bool)
+  augroup vimrc:filetype-redetection:dot-local-suffix:reregister
+    autocmd!
+
+    if enable
+      autocmd SourcePost filetype.vim,*/ftdetect/*.vim {
+        FiletypeRedetectionDotLocalSuffix(true)
+      }
+    endif
+  augroup END
+enddef
+
+def FiletypeRedetectionDotExampleSuffix(enable: bool)
+  augroup vimrc:filetype-redetection:dot-example-suffix
+    autocmd!
+
+    if enable
+      autocmd BufRead,BufNewFile *.example {
+        if !did_filetype()
+          const virtual_filename = expand('<afile>:r') # A virtual filename to re-detect filetypes.
+          execute $'doautocmd filetypedetect BufRead {fnameescape(virtual_filename)}'
+        endif
+      }
+    endif
+  augroup END
+enddef
+
+def ReregisterFiletypeRedetectionDotExampleSuffix(enable: bool)
+  augroup vimrc:filetype-redetection:dot-example-suffix:reregister
+    autocmd!
+
+    if enable
+      autocmd SourcePost filetype.vim,*/ftdetect/*.vim {
+        FiletypeRedetectionDotExampleSuffix(true)
+      }
+    endif
+  augroup END
+enddef
+
 def Assign2ClipboardRegisters(value: string)
   @" = value
   @* = value
@@ -1471,6 +1525,26 @@ command! FiletypeRedetectionDotLocalPrefixAtHome {
 command! NoFiletypeRedetectionDotLocalPrefixAtHome {
   FiletypeRedetectionDotLocalPrefixAtHome(false)
   ReregisterFiletypeRedetectionDotLocalPrefixAtHome(false)
+}
+
+command! FiletypeRedetectionDotLocalSuffix {
+  FiletypeRedetectionDotLocalSuffix(true)
+  ReregisterFiletypeRedetectionDotLocalSuffix(true)
+}
+
+command! NoFiletypeRedetectionDotLocalSuffix {
+  FiletypeRedetectionDotLocalSuffix(false)
+  ReregisterFiletypeRedetectionDotLocalSuffix(false)
+}
+
+command! FiletypeRedetectionDotExampleSuffix {
+  FiletypeRedetectionDotExampleSuffix(true)
+  ReregisterFiletypeRedetectionDotExampleSuffix(true)
+}
+
+command! NoFiletypeRedetectionDotExampleSuffix {
+  FiletypeRedetectionDotExampleSuffix(false)
+  ReregisterFiletypeRedetectionDotExampleSuffix(false)
 }
 
 command! -bar Writable {
@@ -3470,6 +3544,8 @@ endif
 filetype plugin indent on
 
 FiletypeRedetectionDotLocalPrefixAtHome
+FiletypeRedetectionDotLocalSuffix
+FiletypeRedetectionDotExampleSuffix
 # }}}
 
 # Syntax {{{
