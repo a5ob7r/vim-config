@@ -790,8 +790,8 @@ def FormatTabPanel(actual_curtabpage: number): string
   return $"({actual_curtabpage})\n{buffers->join("\n")}"
 enddef
 
-def FiletypeRedetection4DotLocal(enable: bool)
-  augroup vimrc:FiletypeRedetection4DotLocal
+def FiletypeRedetectionDotLocalPrefixAtHome(enable: bool)
+  augroup vimrc:filetype-redetection:dot-local-prefix-at-home
     autocmd!
 
     if enable
@@ -810,13 +810,13 @@ enddef
 # If new filetype detections are registered, re-register filetype re-detection
 # for .local files to re-detect filetypes after all of other filetype
 # detections are completed,
-def ReregisterFiletypeRedetection4DotLocal(enable: bool)
-  augroup vimrc:ReregisterFiletypeRedetection4DotLocal
+def ReregisterFiletypeRedetectionDotLocalPrefixAtHome(enable: bool)
+  augroup vimrc:filetype-redetection:dot-local-prefix-at-home:reregister
     autocmd!
 
     if enable
       autocmd SourcePost filetype.vim,*/ftdetect/*.vim {
-        FiletypeRedetection4DotLocal(true)
+        FiletypeRedetectionDotLocalPrefixAtHome(true)
       }
     endif
   augroup END
@@ -1463,14 +1463,14 @@ command! ToggleTabpanel {
   endif
 }
 
-command! EnableFiletypeRedetection4DotLocal {
-  FiletypeRedetection4DotLocal(true)
-  ReregisterFiletypeRedetection4DotLocal(true)
+command! FiletypeRedetectionDotLocalPrefixAtHome {
+  FiletypeRedetectionDotLocalPrefixAtHome(true)
+  ReregisterFiletypeRedetectionDotLocalPrefixAtHome(true)
 }
 
-command! DisableFiletypeRedetection4DotLocal {
-  FiletypeRedetection4DotLocal(false)
-  ReregisterFiletypeRedetection4DotLocal(false)
+command! NoFiletypeRedetectionDotLocalPrefixAtHome {
+  FiletypeRedetectionDotLocalPrefixAtHome(false)
+  ReregisterFiletypeRedetectionDotLocalPrefixAtHome(false)
 }
 
 command! -bar Writable {
@@ -3469,7 +3469,7 @@ endif
 # Filetypes {{{
 filetype plugin indent on
 
-EnableFiletypeRedetection4DotLocal
+FiletypeRedetectionDotLocalPrefixAtHome
 # }}}
 
 # Syntax {{{
